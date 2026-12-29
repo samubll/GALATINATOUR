@@ -660,3 +660,554 @@ header.is-scrolled {
         order: 2;
     }
 }
+
+/* =========================================================
+   8. REFINEMENT VISIVO — profondità, ritmo e micro-interazioni
+   Mantiene le classi originali: non richiede modifiche a HTML/JS.
+   ========================================================= */
+
+:root {
+    --primary: #e2bd55;
+    --primary-soft: rgba(226, 189, 85, 0.16);
+    --accent: #e85b62;
+    --bg-dark: #101114;
+    --glass: rgba(255, 255, 255, 0.075);
+    --glass-strong: rgba(17, 18, 21, 0.82);
+    --text: #f5f3ed;
+    --muted: #c4c0b7;
+    --transition: 280ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+    --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.24);
+    --shadow-deep: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(226, 189, 85, 0.12), transparent 34%),
+        radial-gradient(ellipse at 88% 42%, rgba(232, 91, 98, 0.08), transparent 32%),
+        linear-gradient(rgba(8, 9, 11, 0.78), rgba(8, 9, 11, 0.88)),
+        url('https://www.civitatis.com/f/italia/galatina/galatina.jpg');
+    background-position: center, center, center, center;
+    background-size: cover;
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    color: #111;
+    background: var(--primary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+a,
+button,
+.btn,
+.card,
+.player-card,
+.luogo-card,
+.sidebar-stats a,
+.video-expand {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    text-shadow: 0 0 16px rgba(226, 189, 85, 0.35);
+}
+
+.btn,
+.video-expand {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f0d477, #c99b32);
+    transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.btn::after,
+.video-expand::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.38) 48%, transparent 72%);
+    transform: translateX(-130%);
+    transition: transform 650ms ease;
+}
+
+.btn:hover,
+.video-expand:hover {
+    color: #111;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(226, 189, 85, 0.22);
+    filter: brightness(1.05);
+}
+
+.btn:hover::after,
+.video-expand:hover::after {
+    transform: translateX(130%);
+}
+
+.btn:active,
+.video-expand:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+header {
+    background: rgba(12, 13, 15, 0.78);
+    border-bottom: 1px solid rgba(226, 189, 85, 0.48);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
+}
+
+header.is-scrolled {
+    background: rgba(10, 11, 13, 0.94);
+    border-bottom-color: rgba(226, 189, 85, 0.7);
+}
+
+.logo {
+    letter-spacing: 0.035em;
+}
+
+.nav-links {
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+}
+
+.nav-links li a {
+    display: inline-block;
+    margin-left: 0;
+    color: rgba(255, 255, 255, 0.86);
+    transition: color var(--transition);
+}
+
+.nav-links li a::after {
+    height: 2px;
+    border-radius: 2px;
+    box-shadow: 0 0 12px rgba(226, 189, 85, 0.42);
+}
+
+.nav-links li a:hover,
+.nav-links li a.active,
+.active {
+    color: var(--primary);
+}
+
+.card,
+.storia-container,
+.main-news,
+.sidebar-stats,
+.player-card,
+.glass-box,
+.team-photos {
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: var(--radius-md);
+    background: linear-gradient(145deg, rgba(35, 36, 39, 0.82), rgba(15, 16, 19, 0.88));
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.card,
+.player-card,
+.main-news,
+.sidebar-stats,
+.glass-box {
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.card:hover,
+.player-card:hover,
+.main-news:hover,
+.sidebar-stats:hover,
+.glass-box:hover {
+    transform: translateY(-5px);
+    border-color: rgba(226, 189, 85, 0.55);
+    box-shadow: var(--shadow-deep), 0 0 0 1px rgba(226, 189, 85, 0.06);
+}
+
+.storia-container {
+    padding: clamp(26px, 5vw, 48px);
+    line-height: 1.8;
+}
+
+.grid-container,
+.luoghi-grid,
+.player-grid,
+.highlights-grid {
+    align-items: stretch;
+}
+
+.grid-container > *,
+.luoghi-grid > *,
+.player-grid > *,
+.highlights-grid > * {
+    min-width: 0;
+}
+
+.luogo-card {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    isolation: isolate;
+    transition: transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1), border-color var(--transition), box-shadow var(--transition);
+}
+
+.luogo-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border: 1px solid transparent;
+    border-radius: inherit;
+    background: linear-gradient(145deg, rgba(226,189,85,0.32), transparent 42%, rgba(255,255,255,0.06)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.luogo-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(226, 189, 85, 0.6);
+    box-shadow: var(--shadow-deep);
+}
+
+.luogo-card:hover::after {
+    opacity: 1;
+}
+
+.luogo-card img {
+    filter: saturate(0.88) brightness(0.9);
+    transition: transform 750ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 500ms ease;
+}
+
+.luogo-card:hover img {
+    transform: scale(1.075);
+    filter: saturate(1.08) brightness(1.02);
+}
+
+.overlay {
+    z-index: 1;
+    padding: 28px 22px 22px;
+    background: linear-gradient(transparent 0%, rgba(0,0,0,0.38) 28%, rgba(0,0,0,0.94) 100%);
+    transform: translateY(14px);
+    opacity: 0.92;
+}
+
+.luogo-card:hover .overlay {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.sidebar-stats {
+    border-top: 2px solid var(--accent);
+}
+
+.sidebar-stats a {
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-left: 2px solid transparent;
+    transition: padding var(--transition), background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.sidebar-stats a:hover {
+    transform: translateX(4px);
+    border-left-color: var(--accent);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.team-layout {
+    gap: clamp(22px, 3vw, 38px);
+}
+
+.team-photos {
+    border-color: rgba(226, 189, 85, 0.32);
+    border-radius: var(--radius-md);
+}
+
+.team-photos img,
+.detail-image img {
+    transition: transform 600ms ease, filter 600ms ease;
+}
+
+.team-photos img {
+    border-radius: var(--radius-sm);
+}
+
+.team-photos img:hover,
+.detail-image:hover img {
+    transform: scale(1.025);
+    filter: saturate(1.08);
+}
+
+.player-card {
+    border-radius: var(--radius-lg);
+}
+
+.player-image {
+    position: relative;
+}
+
+.player-image::after {
+    content: "";
+    position: absolute;
+    inset: 35% 0 0;
+    pointer-events: none;
+    background: linear-gradient(transparent, rgba(0,0,0,0.22));
+}
+
+.player-image img {
+    filter: saturate(0.9);
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 500ms ease;
+}
+
+.player-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(226, 189, 85, 0.58);
+    box-shadow: var(--shadow-deep);
+}
+
+.player-card:hover img {
+    transform: scale(1.065);
+    filter: saturate(1.08);
+}
+
+.player-info .number {
+    display: inline-block;
+    margin-bottom: 6px;
+    text-shadow: 0 0 18px rgba(226, 189, 85, 0.24);
+}
+
+.detail-image {
+    border: 2px solid rgba(226, 189, 85, 0.78);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-deep), 0 0 28px rgba(226, 189, 85, 0.09);
+}
+
+.title-section h1 {
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.stats-box {
+    gap: 14px;
+    border: 1px solid rgba(226, 189, 85, 0.2);
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, rgba(226, 189, 85, 0.13), rgba(226, 189, 85, 0.045));
+}
+
+.stat {
+    min-width: 90px;
+}
+
+.video-slot {
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+}
+
+.video-slot video,
+.cinema-mode video {
+    border-radius: var(--radius-md);
+}
+
+.cinema-mode {
+    background: rgba(5, 6, 8, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.cinema-mode.is-open {
+    animation: cinemaFadeIn 260ms ease both;
+}
+
+.cinema-mode video {
+    animation: cinemaZoomIn 380ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.cinema-close {
+    display: grid;
+    place-items: center;
+    transition: transform var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.cinema-close:hover {
+    transform: rotate(90deg);
+    background: rgba(226, 189, 85, 0.18);
+    border-color: rgba(226, 189, 85, 0.55);
+}
+
+.scroll-progress {
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), #fff0b0 48%, var(--accent));
+}
+
+.menu-toggle {
+    border-radius: 12px;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.menu-toggle:hover {
+    transform: translateY(-2px);
+    border-color: rgba(226, 189, 85, 0.55);
+    background: rgba(226, 189, 85, 0.1);
+}
+
+/* Entrata morbida degli elementi già presenti nelle griglie. */
+@keyframes softRise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cinemaFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes cinemaZoomIn {
+    from { opacity: 0; transform: scale(0.975); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.grid-container > *,
+.luoghi-grid > *,
+.player-grid > *,
+.highlights-grid > * {
+    animation: softRise 650ms both;
+}
+
+.grid-container > *:nth-child(2),
+.luoghi-grid > *:nth-child(2),
+.player-grid > *:nth-child(2),
+.highlights-grid > *:nth-child(2) { animation-delay: 70ms; }
+
+.grid-container > *:nth-child(3),
+.luoghi-grid > *:nth-child(3),
+.player-grid > *:nth-child(3),
+.highlights-grid > *:nth-child(3) { animation-delay: 140ms; }
+
+.grid-container > *:nth-child(4),
+.luoghi-grid > *:nth-child(4),
+.player-grid > *:nth-child(4),
+.highlights-grid > *:nth-child(4) { animation-delay: 210ms; }
+
+/* Rispetta chi preferisce ridurre le animazioni. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .team-layout {
+        grid-template-columns: minmax(0, 1fr) 260px;
+    }
+
+    .detail-flex {
+        gap: 28px;
+    }
+
+    .detail-image {
+        flex-basis: 300px;
+    }
+}
+
+@media (max-width: 760px) {
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+
+    .nav-links {
+        gap: 6px;
+        border: 1px solid rgba(226, 189, 85, 0.22);
+        border-radius: var(--radius-md);
+        background: rgba(12, 13, 15, 0.97);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav-links li a {
+        border-radius: 10px;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+        background: rgba(226, 189, 85, 0.08);
+    }
+
+    .grid-container,
+    .luoghi-grid,
+    .player-grid,
+    .highlights-grid {
+        gap: 18px;
+    }
+
+    .storia-container {
+        border-radius: var(--radius-md);
+    }
+
+    .team-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .team-photos {
+        border-radius: var(--radius-md);
+    }
+
+    .player-detail-container {
+        padding-top: 34px;
+        padding-bottom: 34px;
+    }
+
+    .detail-image {
+        border-radius: var(--radius-md);
+    }
+
+    .stats-box {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .title-section h1 {
+        font-size: clamp(1.9rem, 10vw, 2.2rem);
+    }
+
+    .player-grid {
+        padding: 12px;
+    }
+
+    .player-image {
+        height: 300px;
+    }
+
+    .cinema-mode {
+        padding: 14px;
+    }
+}
